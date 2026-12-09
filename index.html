@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1718">
+  <meta name="description" content="نور - رفيقك اليومي للقرآن والأذكار والعبادات">
+  <title>نور | NOOR</title>
+  <style>
+    :root {
+      --bg: #091415;
+      --surface: #102224;
+      --surface-2: #153033;
+      --surface-3: #1b3a3d;
+      --text: #f2f4ed;
+      --muted: #a6b7b1;
+      --green: #6fb69a;
+      --green-dark: #2c7864;
+      --blue: #79a9c4;
+      --gold: #d7bd7b;
+      --border: rgba(202, 224, 214, .11);
+      --shadow: 0 12px 32px rgba(0, 0, 0, .20);
+      --header-h: 68px;
+      --nav-h: 72px;
+      --radius: 19px;
+      color-scheme: dark;
+    }
+    body.light {
+      --bg: #f1f4ef;
+      --surface: #ffffff;
+      --surface-2: #e7efeb;
+      --surface-3: #dbe9e4;
+      --text: #172b2a;
+      --muted: #617572;
+      --green: #287a60;
+      --green-dark: #1c624d;
+      --blue: #467f9f;
+      --gold: #9d7c35;
+      --border: rgba(25, 58, 50, .12);
+      --shadow: 0 12px 32px rgba(30, 60, 50, .08);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; scroll-behavior: auto; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .app-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: calc(var(--header-h) + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 16px 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 39px; height: 39px; flex: 0 0 39px;
+      border-radius: 13px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #1b594a, #102d32);
+      border: 1px solid rgba(215, 189, 123, .35);
+      box-shadow: var(--shadow);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: .4px; }
+    .brand-sub { display: block; color: var(--muted); font-size: 9px; letter-spacing: 2px; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-button {
+      width: 34px; height: 34px; border: 1px solid var(--border);
+      border-radius: 11px; color: var(--text); background: var(--surface);
+      display: grid; place-items: center; padding: 0;
+    }
+    .icon-button svg { width: 16px; height: 16px; }
+    main {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: calc(var(--header-h) + env(safe-area-inset-top) + 17px) 15px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+      min-height: 100vh;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-title { margin: 5px 2px 16px; font-size: 21px; font-weight: 800; }
+    .page-intro { color: var(--muted); font-size: 12px; margin: -8px 2px 18px; line-height: 1.8; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(130deg, #174b43, #153a46 78%);
+      border: 1px solid rgba(215, 189, 123, .22);
+      border-radius: 23px; padding: 19px; box-shadow: var(--shadow);
+      min-height: 166px;
+    }
+    .hero:after {
+      content: ""; position: absolute; left: -35px; bottom: -75px;
+      width: 190px; height: 190px; border: 1px solid rgba(235, 222, 177, .14);
+      border-radius: 50%; box-shadow: 0 0 0 17px rgba(255,255,255,.018), 0 0 0 36px rgba(255,255,255,.014);
+      pointer-events: none;
+    }
+    .hero-kicker { color: #d6d9c9; font-size: 12px; margin-bottom: 8px; }
+    .hero h1 { font-size: 23px; margin: 0 0 8px; line-height: 1.5; }
+    .hero p { color: #d1e0d9; font-size: 12px; margin: 0; line-height: 1.8; max-width: 85%; }
+    .hero-date { margin-top: 15px; color: #e7d9ad; font-size: 11px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 22px 2px 11px; }
+    .section-head h2 { font-size: 15px; margin: 0; }
+    .section-head button { border: 0; background: transparent; color: var(--green); font-size: 11px; padding: 5px; }
+    .prayer-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); padding: 15px; box-shadow: var(--shadow);
+    }
+    .prayer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .prayer-label { color: var(--muted); font-size: 11px; }
+    .prayer-next { font-size: 18px; font-weight: 800; margin-top: 5px; }
+    .prayer-clock { color: var(--gold); font-size: 20px; font-weight: 800; direction: ltr; }
+    .prayer-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 15px; }
+    .prayer-item { background: var(--surface-2); border-radius: 12px; text-align: center; padding: 10px 3px; min-width: 0; }
+    .prayer-item strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .prayer-item span { color: var(--muted); font-size: 10px; direction: ltr; display: block; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .quick-card {
+      min-height: 98px; border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface); color: var(--text); padding: 12px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: var(--shadow);
+    }
+    .quick-icon { width: 29px; height: 29px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--green); }
+    .quick-icon svg { width: 16px; height: 16px; }
+    .quick-card span:last-child { font-size: 11px; font-weight: 700; }
+    .quote-card { padding: 17px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); line-height: 2; }
+    .quote-card .quote-text { font-size: 15px; text-align: center; }
+    .quote-card .quote-source { color: var(--muted); text-align: center; font-size: 10px; margin-top: 8px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 11px; }
+    .primary-btn, .secondary-btn {
+      border: 0; border-radius: 12px; padding: 11px 15px; font-weight: 700; font-size: 12px;
+    }
+    .primary-btn { background: var(--green-dark); color: white; }
+    .secondary-btn { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); }
+    .wide { width: 100%; }
+    .surah-list, .dhikr-list, .settings-list { display: grid; gap: 8px; }
+    .list-item {
+      width: 100%; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); border-radius: 14px; padding: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: right;
+    }
+    .list-item .item-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .number-chip { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--gold); font-size: 11px; flex: 0 0 30px; }
+    .item-title { font-size: 12px; font-weight: 700; }
+    .item-sub { font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px; color: var(--text); outline: none; margin-bottom: 12px; font-size: 12px; }
+    .search-box:focus { border-color: var(--green); }
+    .reader { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 15px; text-align: center; line-height: 2.3; }
+    .reader-title { color: var(--gold); font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+    .reader-text { font-family: "Times New Roman", serif; font-size: 22px; line-height: 2.2; }
+    .reader-note { color: var(--muted); font-size: 10px; margin-top: 14px; }
+    .tasbeeh-wrap { text-align: center; padding: 22px 10px; }
+    .tasbeeh-count { font-size: 54px; font-weight: 800; color: var(--gold); direction: ltr; margin: 10px 0 18px; }
+    .tasbeeh-button { width: 150px; height: 150px; border-radius: 50%; border: 8px solid var(--surface-3); background: linear-gradient(145deg, #1c5b4c, #123a3e); color: white; font-size: 18px; font-weight: 800; box-shadow: var(--shadow); }
+    .tasbeeh-button:active { filter: brightness(1.12); }
+    .select-field { width: 100%; padding: 11px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; margin: 8px 0 13px; }
+    .compass-box { min-height: 270px; display: grid; place-items: center; }
+    .compass { width: 210px; height: 210px; border-radius: 50%; border: 2px solid var(--gold); position: relative; display: grid; place-items: center; background: radial-gradient(circle, var(--surface-2), var(--surface)); }
+    .compass:before, .compass:after { content: ""; position: absolute; background: var(--border); }
+    .compass:before { width: 1px; height: 100%; }
+    .compass:after { height: 1px; width: 100%; }
+    .compass-needle { width: 5px; height: 78px; position: absolute; top: 25px; background: linear-gradient(var(--green), var(--gold)); border-radius: 5px; transform-origin: bottom center; transform: rotate(0deg); z-index: 2; }
+    .compass-center { width: 12px; height: 12px; background: var(--gold); border-radius: 50%; z-index: 3; }
+    .compass-n { position: absolute; top: 10px; font-size: 11px; color: var(--gold); }
+    .bottom-nav {
+      position: fixed; inset: auto 0 0; z-index: 60;
+      min-height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      background: var(--bg); border-top: 1px solid var(--border);
+    }
+    .nav-btn { border: 0; background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 9px; min-width: 0; }
+    .nav-btn svg { width: 17px; height: 17px; stroke-width: 1.8; }
+    .nav-btn.active { color: var(--green); }
+    .nav-btn.active .nav-icon-wrap { background: var(--surface-3); }
+    .nav-icon-wrap { width: 30px; height: 25px; border-radius: 9px; display: grid; place-items: center; }
+    .toast { position: fixed; z-index: 100; bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: var(--surface-3); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 15px; font-size: 11px; display: none; white-space: nowrap; box-shadow: var(--shadow); }
+    .empty-state { text-align: center; padding: 25px 10px; color: var(--muted); font-size: 12px; }
+    .footer { text-align: center; color: var(--muted); font-size: 10px; padding: 22px 5px 5px; line-height: 2; }
+    @media (min-width: 700px) {
+      main { padding-left: 22px; padding-right: 22px; }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero { padding: 24px; }
+    }
+    @media (max-width: 360px) {
+      .prayer-list { gap: 4px; }
+      .prayer-item { padding: 9px 1px; }
+      .prayer-item strong { font-size: 10px; }
+      .quick-grid { gap: 6px; }
+      .quick-card { min-height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-label="شعار نور">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M10 48h44M15 48V31h34v17M21 31c0-8 5-14 11-18 6 4 11 10 11 18" stroke="#e4d29b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M27 48V38c0-3 2-5 5-5s5 2 5 5v10M32 8v5M9 25l5 2M55 25l-5 2" stroke="#8bc6a8" stroke-width="3" stroke-linecap="round"/>
+          <path d="M6 53h52" stroke="#e4d29b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div><div class="brand-name">نور</div><span class="brand-sub">NOOR</span></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="تغيير المظهر" title="تغيير المظهر">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>
+      </button>
+      <button class="icon-button" id="goSettings" aria-label="الإعدادات" title="الإعدادات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.1.9-1.4 2.4-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.8l-.2-1.5a7.9 7.9 0 0 1-1.5-.9l-1.4.5-1.4-2.4 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.4-2.4 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5h2.8l.2 1.5a7.9 7.9 0 0 1 1.5.9l1.4-.5 1.4 2.4-1.1.9a7.2 7.2 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.95)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-kicker">السلام عليكم ورحمة الله وبركاته</div>
+        <h1>اجعل يومك عامرًا بالذكر 🌿</h1>
+        <p>خطوات بسيطة تقرّبك من القرآن والذكر والعبادة كل يوم.</p>
+        <div class="hero-date" id="todayDate">مرحبًا بك في نور</div>
+      </div>
+      <div class="section-head"><h2>مواقيت الصلاة</h2><button data-page="prayerPage">عرض الكل</button></div>
+      <div class="prayer-card">
+        <div class="prayer-top">
+          <div><div class="prayer-label">الصلاة القادمة · مواعيد إرشادية</div><div class="prayer-next" id="nextPrayerName">الفجر</div></div>
+          <div class="prayer-clock" id="nextPrayerTime">04:30</div>
+        </div>
+        <div class="prayer-list" id="homePrayerList"></div>
+        <div class="small muted" style="margin-top:10px">يمكنك تعديل المدينة ومواعيد الصلاة من صفحة الصلاة. تحقّق من التوقيت المحلي المعتمد لديك.</div>
+      </div>
+      <div class="section-head"><h2>الوصول السريع</h2></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-page="quranPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8"/></svg></span><span>القرآن الكريم</span></button>
+        <button class="quick-card" data-page="adhkarPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg></span><span>الأذكار</span></button>
+        <button class="quick-card" data-page="tasbeehPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5V1.8M17.8 6.2l1.2-1.2"/></svg></span><span>المسبحة</span></button>
+        <button class="quick-card" data-page="qiblaPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5-4.8 2 2-4.8z"/></svg></span><span>القبلة</span></button>
+        <button class="quick-card" data-page="prayerPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 2.8 6.5 4M16 2.8 17.5 4"/></svg></span><span>الصلاة</span></button>
+        <button class="quick-card" data-page="settingsPage"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></span><span>الإعدادات</span></button>
+      </div>
+      <div class="section-head"><h2>ذكر اليوم</h2><button id="newQuote">ذكر آخر</button></div>
+      <div class="quote-card"><div class="quote-text" id="dailyQuote">سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ</div><div class="quote-source" id="quoteSource">ذكر عظيم</div></div>
+      <div class="footer">مع تحيات صانع التطبيق عمر الوكيل ❤<br>صنع بكل حب لخدمة المسلمين</div>
+    </section>
+
+    <section class="page" id="quranPage">
+      <h1 class="page-title">القرآن الكريم</h1>
+      <p class="page-intro">اقرأ وتابع موضعك، واختر السورة التي تريد قراءتها.</p>
+      <div class="panel row-between"><div><div class="item-title">آخر قراءة</div><div class="item-sub" id="lastReadLabel">لم تبدأ القراءة بعد</div></div><button class="primary-btn" id="continueReading">متابعة</button></div>
+      <input class="search-box" id="surahSearch" type="search" placeholder="ابحث عن سورة..." autocomplete="off">
+      <div class="surah-list" id="surahList"></div>
+      <div class="reader" id="quranReader" style="display:none; margin-top:14px">
+        <div class="reader-title" id="readerTitle">سورة الفاتحة</div>
+        <div class="reader-text" id="readerText">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ</div>
+        <div class="reader-note">النص المعروض هنا مقتطف توضيحي. أضف نص المصحف الموثوق كاملًا قبل نشر نسخة القراءة.</div>
+        <button class="secondary-btn wide" id="closeReader" style="margin-top:12px">العودة إلى السور</button>
+      </div>
+    </section>
+
+    <section class="page" id="adhkarPage">
+      <h1 class="page-title">الأذكار</h1>
+      <p class="page-intro">اختر القسم لعرض مجموعة من الأذكار.</p>
+      <div class="quick-grid" style="margin-bottom:14px">
+        <button class="quick-card" data-adhkar="morning"><span class="quick-icon">☀</span><span>أذكار الصباح</span></button>
+        <button class="quick-card" data-adhkar="evening"><span class="quick-icon">☾</span><span>أذكار المساء</span></button>
+        <button class="quick-card" data-adhkar="general"><span class="quick-icon">✦</span><span>أذكار متنوعة</span></button>
+      </div>
+      <div class="dhikr-list" id="dhikrList"><div class="empty-state">اختر قسم الأذكار لبدء القراءة.</div></div>
+    </section>
+
+    <section class="page" id="tasbeehPage">
+      <h1 class="page-title">المسبحة الإلكترونية</h1>
+      <p class="page-intro">اختر الذكر، ثم اضغط على الزر لتسجيل العدد.</p>
+      <div class="panel">
+        <label class="small muted" for="dhikrSelect">الذكر الحالي</label>
+        <select class="select-field" id="dhikrSelect"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select>
+        <div class="tasbeeh-wrap">
+          <div class="small muted">عدد التسبيحات</div>
+          <div class="tasbeeh-count" id="tasbeehCount">0</div>
+          <button class="tasbeeh-button" id="tasbeehButton">سبّح</button>
+          <div class="small muted" style="margin-top:16px">كل ضغطة تُضاف إلى العدد المحفوظ على جهازك.</div>
+        </div>
+        <div class="row-between"><button class="secondary-btn" id="resetTasbeeh">تصفير العداد</button><button class="secondary-btn" id="saveTasbeeh">حفظ الجلسة</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="qiblaPage">
+      <h1 class="page-title">اتجاه القبلة</h1>
+      <p class="page-intro">اتجاه تقريبي توضيحي. استخدم بوصلة موثوقة واسمح بحساسات الجهاز عند توفرها.</p>
+      <div class="panel compass-box">
+        <div class="compass"><span class="compass-n">شمال</span><div class="compass-needle" id="compassNeedle"></div><div class="compass-center"></div></div>
+      </div>
+      <div class="panel"><div class="row-between"><span class="small muted">اتجاه القبلة</span><strong id="qiblaDirection">يرجى تحديد موقعك</strong></div><button class="primary-btn wide" id="locateQibla" style="margin-top:13px">تحديد الاتجاه من الموقع</button><div class="small muted" id="qiblaMessage" style="line-height:1.8;margin-top:10px">قد يطلب المتصفح إذن الوصول إلى الموقع. لا يتم إرسال موقعك إلى أي خادم من هذا الملف.</div></div>
+    </section>
+
+    <section class="page" id="prayerPage">
+      <h1 class="page-title">مواقيت الصلاة</h1>
+      <p class="page-intro">المواعيد التالية أمثلة قابلة للتعديل وليست حسابًا فلكيًا معتمدًا.</p>
+      <div class="panel"><label class="small muted" for="cityName">المدينة</label><input class="search-box" id="cityName" value="المنصورة" style="margin:8px 0 12px"><div class="small muted">عدّل الأوقات وفق التقويم الرسمي في منطقتك.</div></div>
+      <div class="surah-list" id="fullPrayerList"></div>
+      <div class="panel"><div class="item-title">تنبيه الصلاة</div><p class="small muted">هذا النموذج لا يرسل إشعارات في الخلفية. يمكن إضافة الإشعارات لاحقًا عند تحويل الموقع إلى تطبيق مثبت مع إعدادات مناسبة.</p></div>
+    </section>
+
+    <section class="page" id="settingsPage">
+      <h1 class="page-title">الإعدادات</h1>
+      <p class="page-intro">تحكم في مظهر الموقع وبياناتك المحلية.</p>
+      <div class="settings-list">
+        <div class="list-item"><div><div class="item-title">الوضع الليلي</div><div class="item-sub">التبديل بين المظهر الداكن والفاتح</div></div><button class="secondary-btn" id="settingsTheme">تبديل</button></div>
+        <div class="list-item"><div><div class="item-title">حفظ البيانات</div><div class="item-sub">عداد التسبيح وآخر قراءة محفوظان على هذا الجهاز</div></div><span class="muted small">تلقائي</span></div>
+        <div class="list-item"><div><div class="item-title">مسح البيانات المحلية</div><div class="item-sub">حذف إعدادات نور المحفوظة في المتصفح</div></div><button class="secondary-btn" id="clearData">مسح</button></div>
+        <div class="list-item"><div><div class="item-title">عن نور</div><div class="item-sub">إصدار تجريبي أولي لموقع نور</div></div><span class="muted small">1.0</span></div>
+      </div>
+      <div class="footer">مع تحيات صانع التطبيق عمر الوكيل ❤<br>صنع بكل حب لخدمة المسلمين</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-btn active" data-page="homePage"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-page="quranPage"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 5.5v12M8 7h8M8 11h8"/></svg></span><span>القرآن</span></button>
+    <button class="nav-btn" data-page="adhkarPage"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v3m0 11v3M3.5 12h3m11 0h3"/></svg></span><span>الأذكار</span></button>
+    <button class="nav-btn" data-page="tasbeehPage"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>المسبحة</span></button>
+    <button class="nav-btn" data-page="settingsPage"><span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.4 2.4-1.4-.5a7.9 7.9 0 0 1-1.5.9l-.2 1.5h-2.8l-.2-1.5a7.9 7.9 0 0 1-1.5-.9l-1.4.5-1.4-2.4 1.1-.9a7.2 7.2 0 0 1 0-1.8l-1.1-.9 1.4-2.4 1.4.5a7.9 7.9 0 0 1 1.5-.9l.2-1.5h2.8l.2 1.5a7.9 7.9 0 0 1 1.5.9l1.4-.5 1.4 2.4-1.1.9a7.2 7.2 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(.95)"/></svg></span><span>الإعدادات</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+    const STORAGE = {
+      theme: 'noor_theme_v1',
+      tasbeeh: 'noor_tasbeeh_v1',
+      lastRead: 'noor_last_read_v1',
+      city: 'noor_city_v1'
+    };
+
+    const prayerTimes = [
+      { name: 'الفجر', time: '04:30' },
+      { name: 'الشروق', time: '05:55' },
+      { name: 'الظهر', time: '11:50' },
+      { name: 'العصر', time: '15:15' },
+      { name: 'المغرب', time: '17:35' },
+      { name: 'العشاء', time: '18:55' }
+    ];
+
+    const surahs = [
+      ['الفاتحة',7,'مكية'],['البقرة',286,'مدنية'],['آل عمران',200,'مدنية'],['النساء',176,'مدنية'],['المائدة',120,'مدنية'],['الأنعام',165,'مكية'],['الأعراف',206,'مكية'],['الأنفال',75,'مدنية'],['التوبة',129,'مدنية'],['يونس',109,'مكية'],
+      ['هود',123,'مكية'],['يوسف',111,'مكية'],['الرعد',43,'مدنية'],['إبراهيم',52,'مكية'],['الحجر',99,'مكية'],['النحل',128,'مكية'],['الإسراء',111,'مكية'],['الكهف',110,'مكية'],['مريم',98,'مكية'],['طه',135,'مكية'],
+      ['الأنبياء',112,'مكية'],['الحج',78,'مدنية'],['المؤمنون',118,'مكية'],['النور',64,'مدنية'],['الفرقان',77,'مكية'],['الشعراء',227,'مكية'],['النمل',93,'مكية'],['القصص',88,'مكية'],['العنكبوت',69,'مكية'],['الروم',60,'مكية'],
+      ['لقمان',34,'مكية'],['السجدة',30,'مكية'],['الأحزاب',73,'مدنية'],['سبأ',54,'مكية'],['فاطر',45,'مكية'],['يس',83,'مكية'],['الصافات',182,'مكية'],['ص',88,'مكية'],['الزمر',75,'مكية'],['غافر',85,'مكية'],
+      ['فصلت',54,'مكية'],['الشورى',53,'مكية'],['الزخرف',89,'مكية'],['الدخان',59,'مكية'],['الجاثية',37,'مكية'],['الأحقاف',35,'مكية'],['محمد',38,'مدنية'],['الفتح',29,'مدنية'],['الحجرات',18,'مدنية'],['ق',45,'مكية'],
+      ['الذاريات',60,'مكية'],['الطور',49,'مكية'],['النجم',62,'مكية'],['القمر',55,'مكية'],['الرحمن',78,'مدنية'],['الواقعة',96,'مكية'],['الحديد',29,'مدنية'],['المجادلة',22,'مدنية'],['الحشر',24,'مدنية'],['الممتحنة',13,'مدنية'],
+      ['الصف',14,'مدنية'],['الجمعة',11,'مدنية'],['المنافقون',11,'مدنية'],['التغابن',18,'مدنية'],['الطلاق',12,'مدنية'],['التحريم',12,'مدنية'],['الملك',30,'مكية'],['القلم',52,'مكية'],['الحاقة',52,'مكية'],['المعارج',44,'مكية'],
+      ['نوح',28,'مكية'],['الجن',28,'مكية'],['المزمل',20,'مكية'],['المدثر',56,'مكية'],['القيامة',40,'مكية'],['الإنسان',31,'مدنية'],['المرسلات',50,'مكية'],['النبأ',40,'مكية'],['النازعات',46,'مكية'],['عبس',42,'مكية'],
+      ['التكوير',29,'مكية'],['الانفطار',19,'مكية'],['المطففين',36,'مكية'],['الانشقاق',25,'مكية'],['البروج',22,'مكية'],['الطارق',17,'مكية'],['الأعلى',19,'مكية'],['الغاشية',26,'مكية'],['الفجر',30,'مكية'],['البلد',20,'مكية'],
+      ['الشمس',15,'مكية'],['الليل',21,'مكية'],['الضحى',11,'مكية'],['الشرح',8,'مكية'],['التين',8,'مكية'],['العلق',19,'مكية'],['القدر',5,'مكية'],['البينة',8,'مدنية'],['الزلزلة',8,'مدنية'],['العاديات',11,'مكية'],
+      ['القارعة',11,'مكية'],['التكاثر',8,'مكية'],['العصر',3,'مكية'],['الهمزة',9,'مكية'],['الفيل',5,'مكية'],['قريش',4,'مكية'],['الماعون',7,'مكية'],['الكوثر',3,'مكية'],['الكافرون',6,'مكية'],['النصر',3,'مدنية'],
+      ['المسد',5,'مكية'],['الإخلاص',4,'مكية'],['الفلق',5,'مكية'],['الناس',6,'مكية']
+    ];
+
+    const adhkar = {
+      morning: [
+        ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر الصباح'],
+        ['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1,'أبو داود والترمذي'],
+        ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+        ['سبحان الله وبحمده.',100,'صحيح مسلم']
+      ],
+      evening: [
+        ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1,'ذكر المساء'],
+        ['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1,'أبو داود والترمذي'],
+        ['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.',3,'أبو داود والترمذي'],
+        ['سبحان الله وبحمده.',100,'صحيح مسلم']
+      ],
+      general: [
+        ['أستغفر الله وأتوب إليه.',100,'صحيح البخاري'],
+        ['لا حول ولا قوة إلا بالله.',1,'ذكر عظيم'],
+        ['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.',1,'صحيح مسلم'],
+        ['اللهم صل وسلم على نبينا محمد.',1,'صيغة مختصرة للصلاة على النبي ﷺ']
+      ]
+    };
+
+    const quotes = [
+      ['سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ','صحيح البخاري ومسلم'],
+      ['لا حول ولا قوة إلا بالله','كنز من كنوز الجنة · صحيح البخاري ومسلم'],
+      ['سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر','صحيح مسلم'],
+      ['أستغفر الله وأتوب إليه','من صيغ الاستغفار'],
+      ['اللهم صل وسلم على نبينا محمد','الصلاة على النبي ﷺ']
+    ];
+
+    let tasbeehCount = loadNumber(STORAGE.tasbeeh, 0);
+    let currentPage = 'homePage';
+    let quoteIndex = 0;
+
+    function loadNumber(key, fallback) {
+      try {
+        const value = Number(localStorage.getItem(key));
+        return Number.isFinite(value) && value >= 0 ? value : fallback;
+      } catch (error) { return fallback; }
+    }
+
+    function safeSave(key, value) {
+      try { localStorage.setItem(key, String(value)); return true; }
+      catch (error) { showToast('تعذر الحفظ على هذا الجهاز'); return false; }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => { toast.style.display = 'none'; }, 2100);
+    }
+
+    function showPage(pageId) {
+      const target = document.getElementById(pageId);
+      if (!target) return;
+      document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === pageId));
+      document.querySelectorAll('.nav-btn').forEach(button => button.classList.toggle('active', button.dataset.page === pageId));
+      currentPage = pageId;
+      window.scrollTo(0, 0);
+    }
+
+    function renderPrayerTimes() {
+      const home = document.getElementById('homePrayerList');
+      const full = document.getElementById('fullPrayerList');
+      home.innerHTML = '';
+      full.innerHTML = '';
+      prayerTimes.slice(0, 5).forEach(prayer => {
+        const item = document.createElement('div');
+        item.className = 'prayer-item';
+        item.innerHTML = `<strong>${prayer.name}</strong><span>${prayer.time}</span>`;
+        home.appendChild(item);
+      });
+      prayerTimes.forEach(prayer => {
+        const item = document.createElement('div');
+        item.className = 'list-item';
+        item.innerHTML = `<span class="item-title">${prayer.name}</span><strong dir="ltr">${prayer.time}</strong>`;
+        full.appendChild(item);
+      });
+      const now = new Date();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const upcoming = prayerTimes.find(prayer => {
+        const parts = prayer.time.split(':').map(Number);
+        return parts[0] * 60 + parts[1] > nowMinutes;
+      }) || prayerTimes[0];
+      document.getElementById('nextPrayerName').textContent = upcoming.name;
+      document.getElementById('nextPrayerTime').textContent = upcoming.time;
+    }
+
+    function renderSurahs(filter = '') {
+      const list = document.getElementById('surahList');
+      list.innerHTML = '';
+      const normalized = filter.trim();
+      const matches = surahs.filter(surah => surah[0].includes(normalized));
+      if (!matches.length) {
+        list.innerHTML = '<div class="empty-state">لا توجد سورة بهذا الاسم.</div>';
+        return;
+      }
+      matches.forEach(surah => {
+        const index = surahs.indexOf(surah) + 1;
+        const button = document.createElement('button');
+        button.className = 'list-item';
+        button.innerHTML = `<span class="item-main"><span class="number-chip">${index}</span><span><span class="item-title">سورة ${surah[0]}</span><span class="item-sub">${surah[2]} · ${surah[1]} آية</span></span></span><span class="muted">‹</span>`;
+        button.addEventListener('click', () => openSurah(index, surah));
+        list.appendChild(button);
+      });
+    }
+
+    function openSurah(index, surah) {
+      document.getElementById('readerTitle').textContent = `سورة ${surah[0]}`;
+      document.getElementById('readerText').textContent = index === 1
+        ? 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝'
+        : `تم اختيار سورة ${surah[0]}. أضف نص المصحف المعتمد لهذه السورة لعرض الآيات كاملة.`;
+      document.getElementById('quranReader').style.display = 'block';
+      safeSave(STORAGE.lastRead, `${index}|${surah[0]}`);
+      document.getElementById('lastReadLabel').textContent = `سورة ${surah[0]}`;
+      document.getElementById('quranReader').scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderAdhkar(type) {
+      const list = document.getElementById('dhikrList');
+      list.innerHTML = '';
+      const entries = adhkar[type] || [];
+      entries.forEach((entry, index) => {
+        const card = document.createElement('div');
+        card.className = 'panel';
+        card.innerHTML = `<div style="font-size:15px;line-height:2.1">${entry[0]}</div><div class="row-between" style="margin-top:12px"><span class="small muted">${entry[2]}</span><span class="number-chip">${entry[1]}×</span></div>`;
+        list.appendChild(card);
+      });
+    }
+
+    function updateTasbeeh() {
+      document.getElementById('tasbeehCount').textContent = tasbeehCount.toLocaleString('en-US');
+      safeSave(STORAGE.tasbeeh, tasbeehCount);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      safeSave(STORAGE.theme, document.body.classList.contains('light') ? 'light' : 'dark');
+    }
+
+    function setInitialTheme() {
+      try {
+        if (localStorage.getItem(STORAGE.theme) === 'light') document.body.classList.add('light');
+      } catch (error) { /* يستخدم المظهر الداكن الافتراضي */ }
+    }
+
+    function setDate() {
+      const date = new Date();
+      const formatted = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+      document.getElementById('todayDate').textContent = formatted;
+    }
+
+    function loadLastRead() {
+      try {
+        const saved = localStorage.getItem(STORAGE.lastRead);
+        if (saved) {
+          const parts = saved.split('|');
+          document.getElementById('lastReadLabel').textContent = `سورة ${parts[1] || 'الفاتحة'}`;
+        }
+      } catch (error) { /* لا يوجد موضع قراءة محفوظ */ }
+    }
+
+    function updateQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById('dailyQuote').textContent = quotes[quoteIndex][0];
+      document.getElementById('quoteSource').textContent = quotes[quoteIndex][1];
+    }
+
+    function locateQibla() {
+      const message = document.getElementById('qiblaMessage');
+      if (!navigator.geolocation) {
+        message.textContent = 'المتصفح لا يدعم تحديد الموقع.';
+        return;
+      }
+      message.textContent = 'جارٍ طلب إذن الموقع...';
+      navigator.geolocation.getCurrentPosition(position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const kaabaLat = 21.4225 * Math.PI / 180;
+        const kaabaLon = 39.8262 * Math.PI / 180;
+        const userLat = lat * Math.PI / 180;
+        const userLon = lon * Math.PI / 180;
+        const deltaLon = kaabaLon - userLon;
+        const y = Math.sin(deltaLon);
+        const x = Math.cos(userLat) * Math.tan(kaabaLat) - Math.sin(userLat) * Math.cos(deltaLon);
+        const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+        document.getElementById('qiblaDirection').textContent = `${bearing.toFixed(1)}° من الشمال`;
+        document.getElementById('compassNeedle').style.transform = `rotate(${bearing}deg)`;
+        message.textContent = 'تم حساب اتجاه القبلة من إحداثيات موقعك. قد تتأثر دقة البوصلة بمكان الهاتف والمعايرة.';
+      }, error => {
+        message.textContent = error.code === 1 ? 'لم يتم السماح بالوصول إلى الموقع.' : 'تعذر تحديد الموقع. تحقق من إعدادات الجهاز وحاول مرة أخرى.';
+      }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(button => {
+      button.addEventListener('click', () => showPage(button.dataset.page));
+    });
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('settingsTheme').addEventListener('click', toggleTheme);
+    document.getElementById('goSettings').addEventListener('click', () => showPage('settingsPage'));
+    document.getElementById('newQuote').addEventListener('click', updateQuote);
+    document.getElementById('surahSearch').addEventListener('input', event => renderSurahs(event.target.value));
+    document.getElementById('closeReader').addEventListener('click', () => {
+      document.getElementById('quranReader').style.display = 'none';
+    });
+    document.getElementById('continueReading').addEventListener('click', () => {
+      const saved = (() => { try { return localStorage.getItem(STORAGE.lastRead); } catch (error) { return null; } })();
+      if (!saved) { openSurah(1, surahs[0]); return; }
+      const parts = saved.split('|');
+      const index = Number(parts[0]);
+      const surah = surahs[index - 1] || surahs[0];
+      openSurah(index || 1, surah);
+    });
+    document.querySelectorAll('[data-adhkar]').forEach(button => {
+      button.addEventListener('click', () => renderAdhkar(button.dataset.adhkar));
+    });
+    document.getElementById('tasbeehButton').addEventListener('click', () => {
+      tasbeehCount += 1;
+      updateTasbeeh();
+    });
+    document.getElementById('resetTasbeeh').addEventListener('click', () => {
+      if (window.confirm('هل تريد تصفير عداد التسبيح؟')) { tasbeehCount = 0; updateTasbeeh(); showToast('تم تصفير العداد'); }
+    });
+    document.getElementById('saveTasbeeh').addEventListener('click', () => {
+      updateTasbeeh();
+      showToast('تم حفظ العدد على جهازك');
+    });
+    document.getElementById('locateQibla').addEventListener('click', locateQibla);
+    document.getElementById('cityName').addEventListener('change', event => {
+      safeSave(STORAGE.city, event.target.value.trim());
+      showToast('تم حفظ اسم المدينة');
+    });
+    document.getElementById('clearData').addEventListener('click', () => {
+      if (!window.confirm('سيتم حذف إعدادات المظهر والعداد وآخر قراءة. هل تريد المتابعة؟')) return;
+      try {
+        Object.values(STORAGE).forEach(key => localStorage.removeItem(key));
+        tasbeehCount = 0;
+        updateTasbeeh();
+        document.body.classList.remove('light');
+        document.getElementById('lastReadLabel').textContent = 'لم تبدأ القراءة بعد';
+        showToast('تم مسح البيانات المحلية');
+      } catch (error) { showToast('تعذر مسح البيانات'); }
+    });
+
+    setInitialTheme();
+    setDate();
+    renderPrayerTimes();
+    renderSurahs();
+    updateTasbeeh();
+    loadLastRead();
+    try {
+      const savedCity = localStorage.getItem(STORAGE.city);
+      if (savedCity) document.getElementById('cityName').value = savedCity;
+    } catch (error) { /* الإعداد الافتراضي */ }
+  </script>
+</body>
+</html>
